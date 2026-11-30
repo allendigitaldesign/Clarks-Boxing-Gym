@@ -44,6 +44,15 @@ function doPost(e) {
     var subject = clip(form.subject || "New website message", 200).replace(/[\r\n]+/g, " ");
     var message = messageText(form, fieldOrder(e));
 
+    // Spam goes to the Spam tab with no email (see SpamFilter.gs). Bots get the
+    // normal success reply so they can't tell. Borderline messages are still sent.
+    var verdict = checkSpam_(subject, message);
+    if (verdict.level === "spam") {
+      logSpam_(client, subject, message, verdict);
+      return reply({ ok: true });
+    }
+    if (verdict.level === "review") subject = "[Check] " + subject;
+
     // Save first, so the message is kept even if the email fails.
     saveCopy(client, subject, message);
 
