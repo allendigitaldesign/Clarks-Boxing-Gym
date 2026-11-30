@@ -33,7 +33,7 @@ The form sends to clarksboxinggym@gmail.com through a small free Google script t
 - **Sender:** Emails come from Joseph's Gmail, using the business's name. Replying goes to the visitor.
 - **Backup copy:** Every message is saved in the Sheet's Messages tab before it's emailed, so a missed email isn't a lost lead. Those messages hold visitors' contact details and stay until someone deletes them.
 - **If something fails:** Visitors see the error message with the gym's phone number and email.
-- **Spam:** The hidden `_gotcha` field is the honeypot. The script ignores any submission that fills it in.
+- **Spam:** The hidden `_gotcha` field is the honeypot. The script ignores any submission that fills it in. Everything else is scored by `google-form-mailer/SpamFilter.gs`. Clear spam (bot names, lead-gen templates, posts that skip the site page) is saved to the Sheet's Spam tab and not emailed. Borderline messages, like sales pitches, are emailed with "[Check]" in front of the subject. Nothing is deleted. If a real visitor ever says they got no reply, look in the Spam tab.
 - **Analytics:** `js/main.js` sends a `contact_form_result` event with worked or failed, the two fixed choices, and a fixed error label. It never includes what the visitor typed.
 - **Changing the script:** Code changes only go live after publishing a new version of the existing deployment, which keeps the same web address.
 - **Testing:** Every real submission emails the gym, so check with Joseph before sending one. To test without bothering the gym, add a temporary Clients row that points at Joseph's inbox and use its ID, then remove the row and the test message.
