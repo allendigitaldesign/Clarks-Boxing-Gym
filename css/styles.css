@@ -375,3 +375,30 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Contact page on phones: form first ---------- */
+/* Scoped to body.page-contact, so the hero on other pages is unchanged. */
+.page-contact #trial-form {
+  /* html already reserves the header height (scroll-padding-top), so this
+     lands the heading 12px below the sticky header. */
+  scroll-margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .page-contact .hero-sm { min-height: 0; }
+  .page-contact .hero-sm .hero-content { padding: 24px var(--gutter); }
+  .page-contact .hero-sm .eyebrow { margin-bottom: 0.4em; }
+  /* Stays on one line down to 320px-wide screens */
+  .page-contact .hero-sm h1 { margin-bottom: 0; font-size: min(2.6rem, 11vw); }
+  .page-contact .hero-sm .tagline { display: none; }
+
+  .page-contact .hero + .section { padding-top: 24px; }
+  .page-contact #trial-form > h2 { margin-bottom: 0.3em; }
+  .page-contact #trial-form > p { margin-bottom: 0.6em; }
+  /* The two "I want to" choices sit side by side instead of stacked */
+  .page-contact .choice { flex-wrap: nowrap; gap: 10px; }
+  .page-contact .choice label { flex: 1 1 0; padding: 12px; line-height: 1.35; }
+
+  /* Room for the fixed bottom bar (about 72px tall) plus 16px */
+  .page-contact main { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

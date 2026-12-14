@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-contact">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -31,12 +31,12 @@
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
         <div class="nav-extra">
-          <a class="btn btn-red" href="contact.html">Book a Free Trial</a>
+          <a class="btn btn-red" href="#trial-form">Book a Free Trial</a>
           <a class="btn btn-outline" href="tel:+12542161634">Call (254) 216-1634</a>
         </div>
       </nav>
       <a class="header-phone" href="tel:+12542161634">(254) 216-1634</a>
-      <a class="btn btn-red btn-sm header-cta" href="contact.html">Free Trial</a>
+      <a class="btn btn-red btn-sm header-cta" href="#trial-form">Free Trial</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -52,7 +52,7 @@
 
     <section class="section">
       <div class="wrap contact-layout">
-        <div>
+        <div id="trial-form">
           <h2>Book Your Free Trial</h2>
           <p style="color: var(--grey);">Fill this out and we'll reach out to schedule your class. Have a question instead? Choose "Ask a question" and send it our way.</p>
 
@@ -179,7 +179,7 @@
             <li><a href="pricing.html">Pricing</a></li>
             <li><a href="pricing.html#nutrition">Box-Fit Nutrition</a></li>
             <li><a href="about.html">Coach Clark</a></li>
-            <li><a href="contact.html">Book a Free Trial</a></li>
+            <li><a href="#trial-form">Book a Free Trial</a></li>
           </ul>
         </div>
       </div>
@@ -193,10 +193,39 @@
 
   <div class="mobile-bar">
     <a class="btn btn-outline" href="tel:+12542161634" style="color: #fff;">Call</a>
-    <a class="btn btn-red" href="contact.html">Book Free Trial</a>
+    <a class="btn btn-red" href="#trial-form">Book Free Trial</a>
   </div>
 
   <script src="js/analytics.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    // On this page the "Book Free Trial" buttons scroll to the form instead of
+    // reloading the page, so the chosen plan and anything typed stay put.
+    (function () {
+      var target = document.getElementById("trial-form");
+      var form = document.getElementById("contact-form");
+      if (!target || !form) return;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function fieldToFocus() {
+        var name = form.querySelector("#f-name");
+        if (name && !name.value.trim()) return name;
+        var required = form.querySelectorAll("input[required], select[required], textarea[required]");
+        for (var i = 0; i < required.length; i++) {
+          if (!required[i].value.trim()) return required[i];
+        }
+        return name;
+      }
+
+      document.querySelectorAll('a[href="#trial-form"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          var field = fieldToFocus();
+          if (field) field.focus({ preventScroll: true });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
