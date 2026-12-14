@@ -40,6 +40,8 @@
     if (href.indexOf("facebook.com") !== -1) return "facebook";
     if (href.indexOf("instagram.com") !== -1) return "instagram";
     if (href.indexOf("google.com/maps") !== -1) return "directions";
+    // On the contact page the free-trial buttons jump to the form (#trial-form).
+    if (href === "#trial-form") return "free_trial";
     if (href.indexOf("contact.html") === 0) {
       return href.indexOf("type=question") !== -1 ? "question" : "free_trial";
     }
