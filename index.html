@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- January special: shows until midnight Killeen time at the end of January 31, 2027, then hides itself. -->
+  <script>if (Date.now() < Date.UTC(2027, 1, 1, 6)) document.documentElement.classList.add("january-offer");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,6 +75,17 @@
         <div class="hero-actions">
           <a class="btn btn-red" href="contact.html">Book a Free Trial</a>
           <a class="btn btn-outline" href="tel:+12542161634">Call (254) 216-1634</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-red offer-band january-only" aria-labelledby="january-title">
+      <div class="wrap">
+        <h2 id="january-title">January Special: Half Off Your First Month</h2>
+        <p>New members who sign up by January 31 get 50% off the first month of any monthly plan, then pay the regular price. Your first class is still free.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="contact.html">Book a Free Trial</a>
+          <a class="btn btn-outline" href="pricing.html">See Pricing</a>
         </div>
       </div>
     </section>

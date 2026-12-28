@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- January special: shows until midnight Killeen time at the end of January 31, 2027, then hides itself. -->
+  <script>if (Date.now() < Date.UTC(2027, 1, 1, 6)) document.documentElement.classList.add("january-offer");</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,11 +59,17 @@
           <p>Try your first class free, then pick the plan that fits your schedule.</p>
         </div>
 
+        <div class="offer-box january-only">
+          <h3>Half off your first month in January</h3>
+          <p>For new members on any of the four monthly plans. Sign up by January 31, 2027. Regular price starts in month two.</p>
+        </div>
+
         <div class="price-grid">
           <article class="plan popular">
             <span class="badge">Most Popular</span>
             <h3>Premium Monthly</h3>
             <div class="price">$160 <small>/ month</small></div>
+            <p class="first-month january-only">First month $80 for new members in January</p>
             <p class="desc">Train six days a week.</p>
             <ul>
               <li>Unlimited gym access</li>
@@ -75,6 +83,7 @@
           <article class="plan">
             <h3>Plus Monthly</h3>
             <div class="price">$120 <small>/ month</small></div>
+            <p class="first-month january-only">First month $60 for new members in January</p>
             <p class="desc">Train four days a week. You choose the days.</p>
             <ul>
               <li>Choose any 4 days of the week</li>
@@ -88,6 +97,7 @@
           <article class="plan">
             <h3>Basic Monthly</h3>
             <div class="price">$110 <small>/ month</small></div>
+            <p class="first-month january-only">First month $55 for new members in January</p>
             <p class="desc">Train three days a week. You choose the days.</p>
             <ul>
               <li>Choose any 3 days of the week</li>
@@ -101,6 +111,7 @@
           <article class="plan">
             <h3>Kids Monthly</h3>
             <div class="price">$110 <small>/ month</small></div>
+            <p class="first-month january-only">First month $55 for new members in January</p>
             <p class="desc">For kids ages 6 to 15. Train three days a week.</p>
             <ul>
               <li>Ages 6 through 15</li>
