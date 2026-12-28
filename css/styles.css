@@ -249,6 +249,17 @@ p { margin: 0 0 1em; }
 .cta-band p { font-size: 1.2rem; margin-bottom: 1.6em; }
 .cta-band .hero-actions .btn-outline:hover { color: var(--red); }
 
+/* ---------- January special (hidden unless the page adds .january-offer) ---------- */
+html:not(.january-offer) .january-only { display: none; }
+.offer-band { text-align: center; padding: clamp(36px, 5vw, 56px) 0; }
+.offer-band h2 { margin-bottom: 0.3em; }
+.offer-band p { font-size: 1.15rem; max-width: 62ch; margin: 0 auto 1.4em; }
+.offer-band .btn-outline:hover { color: var(--red); }
+.offer-box { background: var(--red); color: var(--white); text-align: center; border-radius: 10px; padding: 26px 24px; margin-bottom: 44px; }
+.offer-box h3 { margin-bottom: 0.3em; }
+.offer-box p { margin: 0; }
+.plan .first-month { color: var(--red-dark); font-weight: 600; margin: 12px 0 0; }
+
 /* ---------- Visit / contact info ---------- */
 .visit { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px; align-items: start; }
 .visit h3 { font-size: 1.3rem; color: var(--red); }
